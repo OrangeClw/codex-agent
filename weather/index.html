@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天气预报 · Weather</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-blur">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">☁︎</span>
+        <span class="brand-name">Skyline 天气</span>
+      </div>
+      <form class="search" id="searchForm" autocomplete="off">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="text" placeholder="搜索城市，例如 北京 / Shanghai / Tokyo" spellcheck="false">
+        <button type="submit" class="search-btn">搜索</button>
+      </form>
+    </header>
+
+    <section class="hero card">
+      <div class="hero-left">
+        <div class="location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <h1 id="cityName">北京</h1>
+        </div>
+        <p class="date" id="dateText">—</p>
+        <div class="temp-row">
+          <span class="temp" id="tempNow">--</span>
+          <span class="unit">°C</span>
+        </div>
+        <p class="condition" id="conditionText">—</p>
+        <p class="feels" id="feelsLike">体感温度 --°</p>
+      </div>
+
+      <div class="hero-right">
+        <div class="weather-icon" id="weatherIcon">☀️</div>
+        <div class="metrics">
+          <div class="metric">
+            <span class="metric-label">湿度</span>
+            <span class="metric-value" id="humidity">--%</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">风速</span>
+            <span class="metric-value" id="wind">-- km/h</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">紫外线</span>
+            <span class="metric-value" id="uv">--</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">气压</span>
+            <span class="metric-value" id="pressure">-- hPa</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card hourly">
+      <div class="card-header">
+        <h2>今日逐时</h2>
+        <span class="hint">未来 24 小时</span>
+      </div>
+      <div class="hourly-track" id="hourlyTrack"></div>
+    </section>
+
+    <section class="grid">
+      <div class="card forecast">
+        <div class="card-header">
+          <h2>7 天预报</h2>
+          <span class="hint">每日高低温</span>
+        </div>
+        <ul class="forecast-list" id="forecastList"></ul>
+      </div>
+
+      <div class="card details">
+        <div class="card-header">
+          <h2>天气详情</h2>
+          <span class="hint">实时数据</span>
+        </div>
+        <div class="detail-grid">
+          <div class="detail">
+            <p class="detail-label">日出</p>
+            <p class="detail-value" id="sunrise">--:--</p>
+          </div>
+          <div class="detail">
+            <p class="detail-label">日落</p>
+            <p class="detail-value" id="sunset">--:--</p>
+          </div>
+          <div class="detail">
+            <p class="detail-label">能见度</p>
+            <p class="detail-value" id="visibility">-- km</p>
+          </div>
+          <div class="detail">
+            <p class="detail-label">降水概率</p>
+            <p class="detail-value" id="precip">--%</p>
+          </div>
+          <div class="detail">
+            <p class="detail-label">空气质量</p>
+            <p class="detail-value" id="aqi">--</p>
+          </div>
+          <div class="detail">
+            <p class="detail-label">露点</p>
+            <p class="detail-value" id="dew">--°</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>数据仅用于演示 · Skyline Weather UI</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
